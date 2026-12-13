@@ -18,15 +18,14 @@
     justify-content: flex-end;
 }
 
-.navbar button {
-    background: linear-gradient(135deg, #0097b2 20%, #0097b2 100%);
-    ;
+.navbar .navbar-brand {
+    background: linear-gradient(135deg, #0097b2 20%, #0097b2 100%);    ;
     border: none;
 }
 
-.navbar button:hover {
-    background-color: #E2E8F0;
+.navbar .navbar-brand:hover {
     border: 1px;
+    font-size: large;
 }
 
 label {

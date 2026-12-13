@@ -2,6 +2,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { AuthService } from 'src/app/shared/auth.service';
 import { ToastService } from 'src/app/shared/toast/toast.service';
 import { environment } from 'src/environments/environment';
 
@@ -11,7 +12,8 @@ export class FirstLoginService {
     private httpClient: HttpClient,
     private toastService: ToastService,
     private modal: NgbModal,
-    private router: Router
+    private router: Router,
+    private authService: AuthService,
   ) { }
 
   addRole(
@@ -40,7 +42,7 @@ export class FirstLoginService {
             'bg-success text-light role-addition-toast',
             true
           );
-          this.router.navigate(['cgt/home'], { state: { isFirstLogin: false } });
+          this.authService.firstLogin.next(false);
         },
         error: () => {
           this.toastService.show(
@@ -49,6 +51,7 @@ export class FirstLoginService {
             'bg-danger text-light role-addition-toast',
             true
           );
+          this.authService.firstLogin.next(true);
         }
       });
   }

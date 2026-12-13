@@ -56,7 +56,7 @@ export class MenubarComponent implements OnInit, AfterContentChecked {
     this.modal.open(login_modal, {
       backdrop: 'static',
       keyboard: false,
-      size: 'sm',
+      size: 'md',
     });
   }
 

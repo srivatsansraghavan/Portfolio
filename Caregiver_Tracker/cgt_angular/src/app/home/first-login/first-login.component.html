@@ -14,9 +14,11 @@
           name="care-taken-of"
           [(ngModel)]="careTakenOf"
         >
-          <option *ngFor="let role of roles" [value]="role">
+        @for(role of roles; track role) {
+          <option [value]="role">
             {{ role | titlecase }}
           </option>
+        }
         </select>
       </div>
     </div>
@@ -48,6 +50,8 @@
             id="care-taken-dob"
             name="care-taken-dob"
             [(ngModel)]="careTakenDOB"
+            [minDate]="minDateDOB"
+            [maxDate]="maxDateDOB"
             #d="ngbDatepicker"
           />
           <button
@@ -72,8 +76,6 @@
         >
           <option value="Female">Female</option>
           <option value="Male">Male</option>
-          <option value="Transgender">Transgender</option>
-          <option value="NonBinary">Non Binary</option>
           <option value="NoResponse">Prefer not to respond</option>
         </select>
       </div>

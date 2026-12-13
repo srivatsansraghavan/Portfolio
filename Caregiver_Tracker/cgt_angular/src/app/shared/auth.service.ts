@@ -34,15 +34,15 @@ export class AuthService {
         { observe: 'response' }
       )
       .subscribe({
-        next: (response: HttpResponse<boolean>) => {
+        next: (response: HttpResponse<{ message: string }>) => {
           if (response.status === 200) {
-            this.router.navigate(['cgt/home'], { state: { isFirstLogin: response.body } })
             this.toastService.show(
               'Sign up message',
               'Signed up successfully',
               'bg-success text-light sign-up-toast',
               true
             );
+            this.loginUser(email_id, pass_word);
           }
         },
         error: () => {
@@ -69,9 +69,10 @@ export class AuthService {
       .subscribe({
         next: (response: HttpResponse<{ firstLogin: boolean; user: { userEmail: string; userFullname: string; userName: string } }>) => {
           if (response.body.firstLogin) {
-            this.firstLogin.next(response.body.firstLogin);
+            this.firstLogin.next(true);
             this.router.navigate(['cgt/home'], { state: { isFirstLogin: true } })
           } else {
+            this.firstLogin.next(false);
             this.loggedIn$.next(true);
             this.loggedInUser = email_id;
             this.router.navigate(['cgt/home'], { state: { isFirstLogin: false } })

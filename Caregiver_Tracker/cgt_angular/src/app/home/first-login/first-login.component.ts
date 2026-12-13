@@ -26,6 +26,16 @@ export class FirstLoginComponent implements AfterViewInit {
     'parent',
     'friend',
   ];
+  minDateDOB = {
+    year: 1900,
+    month: 1,
+    day: 1,
+  };
+  maxDateDOB = {
+    year: new Date().getFullYear(),
+    month: new Date().getMonth(),
+    day: new Date().getDate(),
+  }
 
   constructor(
     private modal: NgbModal,
