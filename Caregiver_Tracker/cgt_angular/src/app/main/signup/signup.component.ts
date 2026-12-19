@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, OnInit, Output } from "@angular/core";
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
-import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { AuthService } from "src/app/shared/auth.service";
 
 @Component({
@@ -17,9 +16,9 @@ export class SignupComponent implements OnInit {
     signUpForm: FormGroup;
     num1: number;
     num2: number;
-    showPwd: boolean = false;
-    showRepeatPwd: boolean = false;
-    constructor(private modal: NgbModal, private authService: AuthService) {
+    showPwd = false;
+    showRepeatPwd = false;
+    constructor(private authService: AuthService) {
         this.num1 = Math.floor(Math.random() * 100);
         this.num2 = Math.floor(Math.random() * 100);
     }
@@ -36,21 +35,23 @@ export class SignupComponent implements OnInit {
 
 
     isSignupPasswordOk(): boolean {
+        if (this.signUpForm.get('signUpPassword').value === '') {
+            this.signUpForm.get('signUpPassword').setErrors({
+               invalidPassword: true,
+            });
+            return false;
+        }
         if (
             /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,20}$/.test(
                 this.signUpForm.get('signUpPassword').value
             )
         ) {
-            if (this.signUpForm.get('signUpPassword').value != '') {
-                this.signUpForm.get('signUpPassword').setErrors(null);
-            }
+            this.signUpForm.get('signUpPassword').setErrors(null);
             return true;
         } else {
-            if (this.signUpForm.get('signUpPassword').value != '') {
-                this.signUpForm.get('signUpPassword').setErrors({
-                    invalidPassword: true,
-                });
-            }
+            this.signUpForm.get('signUpPassword').setErrors({
+                invalidPassword: true,
+            });
             return false;
         }
     }
@@ -71,17 +72,19 @@ export class SignupComponent implements OnInit {
     }
 
     isFullNameOk(): boolean {
+        if (this.signUpForm.get('signUpFullName').value === '') {
+             this.signUpForm.get('signUpFullName').setErrors({
+                notFullName: true,
+            });
+            return false;
+        }
         if (/^[a-zA-Z\s]+$/.test(this.signUpForm.get('signUpFullName').value)) {
-            if (this.signUpForm.get('signUpFullName').value != '') {
-                this.signUpForm.get('signUpFullName').setErrors(null);
-            }
+            this.signUpForm.get('signUpFullName').setErrors(null);
             return true;
         } else {
-            if (this.signUpForm.get('signUpFullName').value != '') {
-                this.signUpForm.get('signUpFullName').setErrors({
-                    notFullName: true,
-                });
-            }
+            this.signUpForm.get('signUpFullName').setErrors({
+                notFullName: true,
+            });
             return false;
         }
     }

@@ -13,7 +13,7 @@ export class LoginComponent implements OnInit {
     @Output() closeModal = new EventEmitter<boolean>();
     @Output() openSignUp = new EventEmitter<boolean>();
     loginForm: FormGroup;
-    showPwd: boolean = false;
+    showPwd = false;
 
     constructor(private authService: AuthService) { }
 
