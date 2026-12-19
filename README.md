@@ -7,6 +7,10 @@ Welcome to my portfolio. To showcase my knowledge of Angular and NodeJS developm
 
 This website is used to track the care given by caregiver to someone who needs to be taken care of.
 
+`v1.0.2`: Fixed 2 issues.
+- [UI Changes for v1.0.1](https://github.com/srivatsansraghavan/Portfolio/issues/6)
+- [[Feature Request] Change Signup/Login form](https://github.com/srivatsansraghavan/Portfolio/issues/1)
+
 `v1.0.1`: Fixed 4 issues.
 - [In Github Actions workflow](https://github.com/srivatsansraghavan/Portfolio/issues/5)
 - [Date shown in table](https://github.com/srivatsansraghavan/Portfolio/issues/4)
