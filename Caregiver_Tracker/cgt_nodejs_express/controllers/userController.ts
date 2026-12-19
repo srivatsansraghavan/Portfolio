@@ -1,5 +1,5 @@
 import { userModel } from "../models/userModel.js";
-import { firstLoginModel } from "../models/caretakenModel.js";
+import { hasCareTakenModel } from "../models/caretakenModel.js";
 import type { NextFunction, Request, Response } from "express";
 import passport from "passport";
 import type { IUserSchema } from "../dto/schema.dto.js";
@@ -40,9 +40,9 @@ export async function loginUser(req: Request, res: Response, next: NextFunction)
         return next(err);
       }
   
-      const hasUserCareTaken = await firstLoginModel(user.user_email);
+      const hasUserCareTaken = await hasCareTakenModel(user.user_email);
       res.json({
-        firstLogin: hasUserCareTaken === 0,
+        hasCareTaken: hasUserCareTaken > 0,
         user: {
           userEmail: user.user_email,
           userFullname: user.user_fullname,

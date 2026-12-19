@@ -54,7 +54,8 @@ export enum CareTakenTypes {
     Child = 'child',
     Spouse = 'spouse',
     Parent = 'parent',
-    Friend = 'friend',
+    Patient = 'patient',
+    Others = 'others',
 }
 
 export enum TrackState {

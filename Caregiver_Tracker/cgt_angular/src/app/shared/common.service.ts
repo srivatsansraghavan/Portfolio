@@ -16,7 +16,8 @@ export interface feedTypeOptions {
   child: string[];
   spouse: string[];
   parent: string[];
-  friend: string[];
+  patient: string[];
+  others: string[];
 }
 
 export interface feedModeOptions {

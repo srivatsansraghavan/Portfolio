@@ -133,6 +133,9 @@ export class FeedingTrackerComponent implements OnInit {
     if (this.chosenFeedType === FeedTypes.Drips) {
       this.disableTracking = false;
       this.needQuantity = true;
+    } else if(this.chosenFeedType === FeedTypes.NormalFood || this.chosenFeedType === FeedTypes.MashedFood) {
+      this.needQuantity = false;
+      this.disableTracking = false;
     } else {
       this.disableTracking = true;
       this.needQuantity = false;
@@ -146,7 +149,7 @@ export class FeedingTrackerComponent implements OnInit {
       this.chosenFeedMode === FeedModes.PumpedMilk
     ) {
       this.ftService
-        .fetchPumpedFeeds(this.careGiver, this.selCareTaken._id)
+        .fetchPumpedFeeds(this.selCareTaken._id)
         .subscribe((prepFeeds) => {
           this.pumpedFeeds = prepFeeds;
         });

@@ -259,27 +259,40 @@
         </div>
       </div>
 
-      @if(needQuantity && trackState === 'Restart') {
-        <div class="row mt-2">
-          <div class="col-md-2">
-            <label for="feedQuantity">Feed Quantity</label>
-          </div>
-          <div class="col-md-2">
-            <div class="input-group">
-              <input
-                type="number"
-                class="form-control mx-auto"
-                name="feedQuantity"
-                id="feedQuantity"
-                [(ngModel)]="feedQuantity"
-                placeholder="0"
-                min="0"
-                step="1"
-              />
-              <span class="form-text"> ml</span>
+      @if(trackState === 'Restart') {
+        @if(needQuantity) {
+          <div class="row mt-2">
+            <div class="col-md-2">
+              <label for="feedQuantity">Feed Quantity</label>
+            </div>
+            <div class="col-md-2">
+              <div class="input-group">
+                <input
+                  type="number"
+                  class="form-control mx-auto"
+                  name="feedQuantity"
+                  id="feedQuantity"
+                  [(ngModel)]="feedQuantity"
+                  placeholder="0"
+                  min="0"
+                  step="1"
+                />
+                <span class="form-text"> ml</span>
+              </div>
             </div>
           </div>
-        </div>
+        } @else {
+          <div class="row mt-2">
+            <div class="col-md-2">
+              <label for="notes">Notes</label>
+            </div>
+            <div class="col-md-2">
+              <div class="input-group">
+                <textarea></textarea>
+              </div>
+            </div>
+          </div>
+        }
       }
     </div>
     <div class="modal-footer">

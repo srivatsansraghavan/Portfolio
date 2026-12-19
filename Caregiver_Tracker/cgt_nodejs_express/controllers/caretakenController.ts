@@ -58,7 +58,7 @@ export async function changeCareTaken(req: Request, res: Response, next: NextFun
       user.user_email
     );
     if(!changeCareTaken) {
-      res.status(409).json({ message: 'Cannot change to active care taken' });
+      res.status(409).json({ message: 'Cannot change to active care taken since it is already the active one. ' });
       return;
     }
     res.status(200).json(changeCareTaken);

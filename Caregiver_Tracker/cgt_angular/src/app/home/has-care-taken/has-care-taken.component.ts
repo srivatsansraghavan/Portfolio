@@ -1,17 +1,17 @@
 import { AfterViewInit, Component, TemplateRef, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from 'src/app/shared/auth.service';
-import { FirstLoginService } from './first-login.service';
+import { HasCareTakenService } from './has-care-taken.service';
 
 @Component({
-  selector: 'app-first-login',
-  templateUrl: './first-login.component.html',
-  styleUrls: ['./first-login.component.css'],
-  providers: [FirstLoginService],
+  selector: 'app-has-care-taken',
+  templateUrl: './has-care-taken.component.html',
+  styleUrls: ['./has-care-taken.component.css'],
+  providers: [HasCareTakenService],
   standalone: false,
 })
-export class FirstLoginComponent implements AfterViewInit {
-  @ViewChild('firstloginmodal') firstLoginModal: TemplateRef<null>;
+export class HasCareTakenComponent implements AfterViewInit {
+  @ViewChild('hasCareTakenModal') hasCareTakenModal: TemplateRef<null>;
 
   careTakenOf: string;
   careTakenName: string;
@@ -39,17 +39,17 @@ export class FirstLoginComponent implements AfterViewInit {
 
   constructor(
     private modal: NgbModal,
-    private flService: FirstLoginService,
+    private hctService: HasCareTakenService,
     public authService: AuthService,
   ) {
   }
 
   ngAfterViewInit() {
-    this.showFirstLoginModal();
+    this.showHasCareTakenModal();
   }
 
-  showFirstLoginModal(): void {
-    this.modal.open(this.firstLoginModal, {
+  showHasCareTakenModal(): void {
+    this.modal.open(this.hasCareTakenModal, {
       backdrop: 'static',
       keyboard: false,
       size: 'md',
@@ -62,7 +62,7 @@ export class FirstLoginComponent implements AfterViewInit {
       this.careTakenDOB.month - 1,
       this.careTakenDOB.day
     );
-    this.flService.addRole(
+    this.hctService.addRole(
       this.careTakenOf,
       this.careTakenName,
       ctDob,

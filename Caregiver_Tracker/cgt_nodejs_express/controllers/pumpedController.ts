@@ -45,7 +45,7 @@ export async function savePumping(req: Request<unknown, unknown, IFeedBody>, res
   }
 }
 
-export async function getPumpedFeed(req: Request<unknown, unknown, unknown, { feed_taker: string;}>, res: Response, next: NextFunction) {
+export async function getPumped(req: Request<unknown, unknown, unknown, { feed_taker: string;}>, res: Response, next: NextFunction) {
   try {
     const user = req.user as IUserSchema;
     const getPumpedFeed = await getPumpedDetailsModel(

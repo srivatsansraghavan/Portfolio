@@ -1,14 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FirstLoginComponent } from './first-login.component';
+import { HasCareTakenComponent } from './has-care-taken.component';
 import { provideHttpClient } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from 'src/app/shared/auth.service';
-import { FirstLoginService } from './first-login.service';
+import { HasCareTakenService } from './has-care-taken.service';
 
-describe('FirstLoginComponent', () => {
-  let component: FirstLoginComponent;
-  let fixture: ComponentFixture<FirstLoginComponent>;
+describe('HasCareTakenComponent', () => {
+  let component: HasCareTakenComponent;
+  let fixture: ComponentFixture<HasCareTakenComponent>;
   let authService: AuthService;
   const mockModalService = {
     open: jasmine.createSpy('open'),
@@ -17,13 +17,13 @@ describe('FirstLoginComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [FirstLoginComponent],
+      declarations: [HasCareTakenComponent],
       providers: [provideHttpClient(),
       { provide: NgbModal, useValue: mockModalService },
-        FirstLoginService]
+        HasCareTakenService]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(FirstLoginComponent);
+    fixture = TestBed.createComponent(HasCareTakenComponent);
     authService = TestBed.inject(AuthService);
     component = fixture.componentInstance;
     component.careTakenDOB = { year: 2026, month: 12, day: 28 };
@@ -42,7 +42,7 @@ describe('FirstLoginComponent', () => {
   });
 
   it('should call assignRoles of service', () => {
-    const addRoleSpy = spyOn(component['flService'], 'addRole');
+    const addRoleSpy = spyOn(component['hctService'], 'addRole');
 
     component.assignRoles();
     expect(addRoleSpy).toHaveBeenCalled();

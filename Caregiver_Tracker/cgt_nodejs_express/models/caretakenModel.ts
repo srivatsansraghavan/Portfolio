@@ -48,13 +48,13 @@ async function getCareTakenSchema() {
 
 export const careTakenModel = model<CareTakenSchema, CareTakenModel>('tbl_caretaken', await getCareTakenSchema());
 
-export const firstLoginModel = async function (userEmail: string) {
-  const firstTimeLogin = await careTakenModel
+export const hasCareTakenModel = async function (userEmail: string) {
+  const hasCareTaken = await careTakenModel
     .countDocuments({
       care_giver: userEmail,
     })
     .exec();
-  return firstTimeLogin;
+  return hasCareTaken;
 };
 
 export const addCareTakenModel = async function (careTaken: ICareTaken) {

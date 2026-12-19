@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal, TemplateRef, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Input, OnInit, signal, TemplateRef, WritableSignal } from '@angular/core';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { Store, select } from '@ngrx/store';
 import { Actions, ofType } from '@ngrx/effects';
@@ -31,6 +31,7 @@ export class CareTakenDetailsComponent implements OnInit {
   careTakenGender: string;
   careGiver: string;
   careTakenDetails$: Observable<careTakenDetail[]>;
+  @Input() selectedCareTaken: careTakenDetail;
   roles: string[] = CARE_TAKEN_ROLES;
   selectedCareTaken$: Observable<careTakenDetail>;
   minDateDOB = {
@@ -61,8 +62,8 @@ export class CareTakenDetailsComponent implements OnInit {
     this.careTakenDetails$ = this.store.pipe(
       select(selectors.selectCareTakenDetails),
       tap(activeCtd => {
-        if (!activeCtd) {
-          this.router.navigate(['cgt/home']);
+        if (!activeCtd || !activeCtd.length) {
+          this.router.navigate(['cgt/home'], { state: { hasCareTaken: false } });
         }
       }),
       map(activeCtd => activeCtd),

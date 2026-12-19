@@ -5,7 +5,7 @@ import { FeedingTrackerComponent } from './feeding-tracker/feeding-tracker.compo
 import { HomeComponent } from './home.component';
 import { provideHttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { FirstLoginComponent } from './first-login/first-login.component';
+import { HasCareTakenComponent } from './has-care-taken/has-care-taken.component';
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
@@ -13,7 +13,7 @@ describe('HomeComponent', () => {
   const mockRouter = {
     get lastSuccessfulNavigation() {
       return {
-        extras: { state: { isFirstLogin: true } }
+        extras: { state: { hasCareTaken: true } }
       };
     },
     navigate: jasmine.createSpy('navigate'),
@@ -21,7 +21,7 @@ describe('HomeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeComponent, FeedingTrackerComponent, FirstLoginComponent],
+      declarations: [HomeComponent, FeedingTrackerComponent, HasCareTakenComponent],
       imports: [NgbNavModule, NgbDatepicker],
       providers: [
         { provide: Router, useValue: mockRouter },

@@ -28,7 +28,8 @@ export const TOTAL_FEED_TYPES = {
     ],
     [CareTakenTypes.Spouse]: [FeedTypes.NormalFood, FeedTypes.MashedFood, FeedTypes.Juices, FeedTypes.Water, FeedTypes.Drips],
     [CareTakenTypes.Parent]: [FeedTypes.NormalFood, FeedTypes.MashedFood, FeedTypes.Juices, FeedTypes.Water, FeedTypes.Drips],
-    [CareTakenTypes.Friend]: [FeedTypes.NormalFood, FeedTypes.MashedFood, FeedTypes.Juices, FeedTypes.Water, FeedTypes.Drips],
+    [CareTakenTypes.Patient]: [FeedTypes.NormalFood, FeedTypes.MashedFood, FeedTypes.Juices, FeedTypes.Water, FeedTypes.Drips],
+    [CareTakenTypes.Others]: [FeedTypes.NormalFood, FeedTypes.MashedFood, FeedTypes.Juices, FeedTypes.Water, FeedTypes.Drips],
 };
 export const PUMP_MODE = [PumpModes.ManualPump, PumpModes.ElectricalPump];
 export const TOTAL_FEED_MODES = {

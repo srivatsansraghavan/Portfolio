@@ -13,7 +13,7 @@
         <div>
           <label for="signUpEmail">Email</label>
         </div>
-        <div>
+        <div class="input-group">
           <input
             type="email"
             name="signUpEmail"
@@ -21,6 +21,7 @@
             placeholder="Enter email address"
             formControlName="signUpEmail"
           />
+        </div>
           @if(signUpForm
                 .get('signUpEmail')
                 .errors?.hasOwnProperty('required') &&
@@ -39,21 +40,25 @@
                     >Please enter a valid email</span
                   >
               }
-        </div>
       </div>
 
       <div class="form-group">
         <div>
           <label for="signUpPassword">Password</label>
         </div>
-        <div>
+        <div class="input-group">
           <input
+           [type]="showPwd ? 'text' : 'password'"
             type="password"
             name="signUpPassword"
             class="form-control"
             placeholder="Enter password"
             formControlName="signUpPassword"
           />
+          <button type="button" class="btn" (click)="showHidePassword()">
+            <i [class]="showPwd ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
           @if(signUpForm
                 .get('signUpPassword')
                 .errors?.hasOwnProperty('required') &&
@@ -74,20 +79,23 @@
                   special character</span
                 >
           }
-        </div>
       </div>
       <div class="form-group">
         <div>
           <label for="signUpRepeatPassword">Repeat Password</label>
         </div>
-        <div>
+        <div class="input-group">
           <input
-            type="text"
+            [type]="showRepeatPwd ? 'text' : 'password'"
             name="signUpRepeatPassword"
             class="form-control"
             placeholder="Repeat password"
             formControlName="signUpRepeatPassword"
           />
+          <button type="button" class="btn" (click)="showHideRepeatPassword()">
+            <i [class]="showPwd ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
           @if(signUpForm
                 .get('signUpRepeatPassword')
                 .errors?.hasOwnProperty('required') &&
@@ -106,14 +114,13 @@
                   >Password and Repeat Password should be the same</span
                 >
           }
-        </div>
       </div>
 
       <div class="form-group">
         <div>
           <label for="signUpFullName">Full Name</label>
         </div>
-        <div>
+        <div class="input-group">
           <input
             type="text"
             name="signUpFullName"
@@ -121,6 +128,7 @@
             placeholder="Enter full name"
             formControlName="signUpFullName"
           />
+        </div>
           @if(signUpForm.get('signUpFullName')
                 .errors?.hasOwnProperty('required') &&
               signUpForm.get('signUpFullName').touched){
@@ -139,14 +147,13 @@
                   >Full name cannot have number or special characters</span
                 >
           }
-        </div>
       </div>
 
       <div class="form-group">
         <div>
           <label for="signUpAddVerify">{{ num1 }} + {{ num2 }} = </label>
         </div>
-        <div>
+        <div class="input-group">
           <input
             type="text"
             name="signUpAddVerify"
@@ -155,6 +162,7 @@
             size="3"
             maxlength="3"
           />
+        </div>
           @if(signUpForm
                 .get('signUpAddVerify')
                 .errors?.hasOwnProperty('required') &&
@@ -174,7 +182,6 @@
                   >Not properly added!</span
                 >
               }
-        </div>
       </div>
     </form>
   </div>

@@ -11,7 +11,7 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 })
 export class AuthService {
   private jwtHelper;
-  firstLogin = new Subject<boolean>();
+  hasCareTakenDetail = new Subject<boolean>();
   private loggedIn$ = new BehaviorSubject<boolean>(false);
   loggedInUser: string;
   constructor(
@@ -67,15 +67,15 @@ export class AuthService {
         { observe: 'response', withCredentials: true }
       )
       .subscribe({
-        next: (response: HttpResponse<{ firstLogin: boolean; user: { userEmail: string; userFullname: string; userName: string } }>) => {
-          if (response.body.firstLogin) {
-            this.firstLogin.next(true);
-            this.router.navigate(['cgt/home'], { state: { isFirstLogin: true } })
+        next: (response: HttpResponse<{ hasCareTaken: boolean; user: { userEmail: string; userFullname: string; userName: string } }>) => {
+          if (response.body.hasCareTaken) {
+            this.hasCareTakenDetail.next(true);
+            this.router.navigate(['cgt/home'], { state: { hasCareTaken: true } })
           } else {
-            this.firstLogin.next(false);
+            this.hasCareTakenDetail.next(false);
             this.loggedIn$.next(true);
             this.loggedInUser = email_id;
-            this.router.navigate(['cgt/home'], { state: { isFirstLogin: false } })
+            this.router.navigate(['cgt/home'], { state: { hasCareTaken: false } })
             this.toastService.show(
               'Login message',
               'Logged in successfully',

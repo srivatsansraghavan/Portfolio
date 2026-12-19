@@ -159,13 +159,13 @@ export class PumpingTrackerComponent implements OnInit {
           this.getPumpeds();
         },
         error: (response: HttpResponse<{ message: string }>) => {
+          this.modal.dismissAll();
           this.toastService.show(
             'Add Pumped Milk',
             response.body.message,
             'bg-danger text-light',
             true
           );
-          this.modal.dismissAll();
         },
       });
   }

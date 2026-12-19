@@ -13,7 +13,7 @@
         <div>
           <label for="loginEmail">Email</label>
         </div>
-        <div>
+        <div class="input-group">
           <input
             type="email"
             name="loginEmail"
@@ -21,6 +21,7 @@
             placeholder="Enter email address"
             formControlName="loginEmail"
           />
+        </div>
           @if(loginForm.get('loginEmail').errors?.hasOwnProperty('required') &&
               loginForm.get('loginEmail').touched){
                   <span
@@ -37,21 +38,24 @@
                     >Please enter a valid email</span
                   >
               }
-        </div>
       </div>
 
       <div class="form-group">
         <div>
           <label for="loginPassword">Password</label>
         </div>
-        <div>
+        <div class="input-group">
           <input
-            type="password"
+            [type]="showPwd ? 'text' : 'password'"
             name="loginPassword"
             class="form-control"
             placeholder="Enter password"
             formControlName="loginPassword"
           />
+          <button type="button" class="btn" (click)="showHidePassword()">
+            <i [class]="showPwd ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
           @if(loginForm
                 .get('loginPassword')
                 .errors?.hasOwnProperty('required') &&
@@ -62,7 +66,6 @@
                     >Password field is required</span
                   >
               }
-        </div>
       </div>
     </form>
   </div>

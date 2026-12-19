@@ -1,5 +1,5 @@
-@if(isFirstLogin){
-  <app-first-login></app-first-login>
+@if(!hasCareTakenDetail){
+  <app-has-care-taken></app-has-care-taken>
 } @else {
   <app-menubar></app-menubar>
   <div class="home-container">
@@ -11,12 +11,14 @@
             <app-feeding-tracker></app-feeding-tracker>
           </ng-template>
         </li>
-        <li [ngbNavItem]="2">
-          <a ngbNavLink> Pumping </a>
-          <ng-template ngbNavContent>
-            <app-pumping-tracker></app-pumping-tracker>
-          </ng-template>
-        </li>
+        @if(showPumpingTracker) {
+          <li [ngbNavItem]="2">
+            <a ngbNavLink> Pumping </a>
+            <ng-template ngbNavContent>
+              <app-pumping-tracker></app-pumping-tracker>
+            </ng-template>
+          </li>
+        }
         <li [ngbNavItem]="3">
           <a ngbNavLink> Excretions </a>
           <ng-template ngbNavContent>
@@ -40,6 +42,7 @@
     </div>
     <app-care-taken-details
       class="care-taken-container"
+      [selectedCareTaken]="selectedCareTaken"
     ></app-care-taken-details>
   </div>
 }

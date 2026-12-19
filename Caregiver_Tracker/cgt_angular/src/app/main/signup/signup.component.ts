@@ -17,6 +17,8 @@ export class SignupComponent implements OnInit {
     signUpForm: FormGroup;
     num1: number;
     num2: number;
+    showPwd: boolean = false;
+    showRepeatPwd: boolean = false;
     constructor(private modal: NgbModal, private authService: AuthService) {
         this.num1 = Math.floor(Math.random() * 100);
         this.num2 = Math.floor(Math.random() * 100);
@@ -114,5 +116,13 @@ export class SignupComponent implements OnInit {
     openLoginModal() {
         this.closeModal.emit(true);
         this.openLogin.emit(true);
+    }
+
+    showHidePassword() {
+        this.showPwd = !this.showPwd;
+    }
+
+    showHideRepeatPassword() {
+        this.showRepeatPwd = !this.showRepeatPwd;
     }
 }

@@ -8,7 +8,7 @@ import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HomeComponent } from './home/home.component';
 import { AppRoutingModule } from './app-routing.module';
-import { FirstLoginComponent } from './home/first-login/first-login.component';
+import { HasCareTakenComponent } from './home/has-care-taken/has-care-taken.component';
 import { FeedingTrackerComponent } from './home/feeding-tracker/feeding-tracker.component';
 import { ExcretionTrackerComponent } from './home/excretion-tracker/excretion-tracker.component';
 import { MedicationTrackerComponent } from './home/medication-tracker/medication-tracker.component';
@@ -30,7 +30,7 @@ import { PumpingTrackerComponent } from './home/pumping-tracker/pumping-tracker.
     declarations: [
         AppComponent,
         HomeComponent,
-        FirstLoginComponent,
+        HasCareTakenComponent,
         FeedingTrackerComponent,
         PumpingTrackerComponent,
         ExcretionTrackerComponent,

@@ -118,10 +118,10 @@ export class FeedingTrackerService {
       );
   }
 
-  fetchPumpedFeeds(feedGiver: string, feedTaker: string): Observable<PumpedGrouped[]> {
+  fetchPumpedFeeds(feedTaker: string): Observable<PumpedGrouped[]> {
     return this.httpClient
       .get<PumpedGrouped[]>(
-        `${environment.expressURL}/feed/get-pumped-feeds?feed_giver=${feedGiver}&feed_taker=${feedTaker}`,
+        `${environment.expressURL}/pumped/get-pumped?feed_taker=${feedTaker}`,
         { observe: 'response' }
       )
       .pipe(
